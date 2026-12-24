@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sina Ghorbani Kolahi</title>
+<meta name="description" content="Sina Ghorbani Kolahi, PhD candidate at the University of Twente. Deep learning for how people move, interact and feel over time.">
+<link rel="canonical" href="https://sinagho.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sina Ghorbani Kolahi">
+<meta property="og:description" content="PhD candidate at the University of Twente. Deep learning for how people move, interact and feel over time.">
+<meta property="og:url" content="https://sinagho.github.io/">
+<meta property="og:image" content="https://sinagho.github.io/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<!-- Set the saved theme before the page is drawn, so it does not flash. -->
+<script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js"}}</script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top">Sina Ghorbani Kolahi</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#news">News</a>
+      <a href="#papers">Papers</a>
+      <a href="#path">Path</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme" class="theme" type="button" aria-label="Switch between light and dark">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ FIRST SCREEN ============
+     The moving background is js/field.js. -->
+<section id="top" class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <img class="photo" src="img/sina.jpg" width="640" height="640" alt="Sina Ghorbani Kolahi on a cobbled street">
+    <div>
+      <h1>Sina Ghorbani Kolahi</h1>
+      <p class="tagline">Learning how people move, meet and influence each other.</p>
+      <p class="role">PhD candidate, <a href="https://www.utwente.nl/en/eemcs/hmi/">Human Media Interaction</a>, University of Twente<br>Adjunct PhD student, <a href="https://liacs.leidenuniv.nl/">LIACS</a>, Leiden University</p>
+      <p class="place"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M8 15S2.500 9.800 2.500 6a5.500 5.500 0 0 1 11 0C13.500 9.800 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.500"/><circle cx="8" cy="6" r="1.900" fill="currentColor"/></svg>Netherlands</p>
+      <ul class="links">
+        <li><a href="mailto:sina.ghorbanikolahi@utwente.nl"><svg viewBox="0 0 16 16"><path d="M1.5 3h13v10h-13z M1.5 3.5 8 9l6.5-5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Email</a></li>
+        <li><a href="https://scholar.google.com/citations?user=Lxl6D2gAAAAJ&amp;hl=en"><svg viewBox="0 0 16 16"><path d="M8 1.5 0 6l8 4.5L16 6z M3.5 9.2v3C4.700 13.600 6.300 14.200 8 14.200s3.300-.6 4.500-2v-3L8 11.800z" fill="currentColor"/></svg>Google Scholar</a></li>
+        <li><a href="https://github.com/sinagho"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8z"/></svg>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sina-ghorbani-116a47217/"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h14v14H1z M3 6.200v6.300h2V6.200z M4 3.200a1.150 1.150 0 1 0 0 2.300 1.150 1.150 0 0 0 0-2.300z M6.600 6.200v6.300h2V9.300c0-1.700 2-1.800 2 0v3.200h2V8.700c0-3-3-3.100-4-1.500v-1z" fill-rule="evenodd"/></svg>LinkedIn</a></li>
+        <!-- CV: put your file at files/cv.pdf and uncomment the next line
+        <li><a href="files/cv.pdf">CV</a></li> -->
+      </ul>
+    </div>
+    <div id="field-space" aria-hidden="true"></div>
+  </div>
+  <div class="now">
+    <p id="shape">People react to each other, and each path has several futures</p>
+    <div id="backs" role="group" aria-label="Choose the background">
+      <button type="button" data-back="crowd" aria-pressed="true">Trajectories</button>
+      <button type="button" data-back="social" aria-pressed="false">Social interaction</button>
+      <button type="button" data-back="signals" aria-pressed="false">Wearable signals</button>
+      <button class="pause" type="button">Pause</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="wrap sec bio">
+  <h2>About</h2>
+  <div class="prose">
+    <p>I work on deep learning for multi-agent dynamic systems: people, robots and vehicles that share a space and keep reacting to each other. This includes trajectory forecasting and social understanding.</p>
+    <p>In my PhD I am supervised by <a href="https://people.utwente.nl/d.reidsma">Dennis Reidsma</a> and <a href="https://people.utwente.nl/g.englebienne">Gwenn Englebienne</a> in Twente and <a href="https://www.universiteitleiden.nl/en/staffmembers/mitra-baratchi">Mitra Baratchi</a> in Leiden. It is part of <a href="https://www.nwo.nl/en/projects/nwa157221009">Building 4 Belonging</a>, a Dutch project on loneliness at school. I combine smartwatch data with short questionnaires that students answer during the day, to learn what they do and also how they feel.</p>
+    <p>I came to this from engineering. I studied Health Systems Engineering at Tarbiat Modares University in Tehran and moved from there into computer vision and pattern recognition. My first papers were on medical image analysis. I wrote them as a remote research assistant with <a href="https://scholar.google.com/citations?user=0c0rMr0AAAAJ&amp;hl=en">Dorit Merhof</a>'s group at RWTH Aachen and the University of Regensburg, together with <a href="https://scholar.google.com/citations?user=Qb5ildMAAAAJ&amp;hl=en">Reza Azad</a>, <a href="https://afshinbigboy.github.io/">Afshin Bozorgpour</a>, <a href="https://moeinheidari7829.github.io/">Moein Heidari</a> and <a href="https://scholar.google.com/citations?user=dA7G64kAAAAJ&amp;hl=en">Ilker Hacihaliloglu</a>.</p>
+  </div>
+</section>
+
+<!-- ============ RESEARCH INTERESTS ============
+     Four topics, each with a small 3D film as its logo (img/logo-*). A click shows the topic's scene below (js/topics.js):
+     3D scenes are in js/worlds.js, the wearable model and the phone in js/wear.js. -->
+<section id="research" class="sec research">
+  <div class="wide">
+    <h2>Research interests</h2>
+    <div id="topics" role="group" aria-label="Choose a research interest">
+      <button class="topic" type="button" data-topic="agents" aria-pressed="true"><video class="logo" poster="img/logo-agents.webp" width="640" height="298" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="img/logo-agents.mp4" type="video/mp4"><source src="img/logo-agents.webm" type="video/webm"></video><span class="name">Multi-agent motion understanding</span></button>
+      <button class="topic" type="button" data-topic="social" aria-pressed="false"><video class="logo" poster="img/logo-social.webp" width="640" height="298" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="img/logo-social.mp4" type="video/mp4"><source src="img/logo-social.webm" type="video/webm"></video><span class="name">Social interaction over time</span></button>
+      <button class="topic" type="button" data-topic="model" aria-pressed="false"><video class="logo" poster="img/logo-model.webp" width="640" height="298" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="img/logo-model.mp4" type="video/mp4"><source src="img/logo-model.webm" type="video/webm"></video><span class="name">Foundation models for wearables</span></button>
+      <button class="topic" type="button" data-topic="day" aria-pressed="false"><video class="logo" poster="img/logo-day.webp" width="640" height="298" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="img/logo-day.mp4" type="video/mp4"><source src="img/logo-day.webm" type="video/webm"></video><span class="name">Sensing everyday social life</span></button>
+    </div>
+    <div id="stage" data-scene="street">
+      <canvas id="view" aria-hidden="true"></canvas><canvas id="over" aria-hidden="true"></canvas>
+      <p id="wait">Loading the scene</p>
+    </div>
+    <div class="worlds" role="group" aria-label="Choose a scene">
+      <button type="button" data-world="street" aria-pressed="true">Pedestrians</button>
+      <button type="button" data-world="sports" aria-pressed="false">Team sports</button>
+      <button type="button" data-world="robot" aria-pressed="false">Robot navigation</button>
+      <button type="button" data-world="driving" aria-pressed="false">Autonomous driving</button>
+    </div>
+    <div class="under-stage">
+      <div class="say" data-topic="agents">
+        <h3>Multi-agent motion understanding</h3>
+        <p>People in a street, players on a court, a robot in a crowd, cars at a crossing. They share one space and nobody moves alone. I build models that read this motion and forecast where everyone may go next.</p>
+      </div>
+      <div class="say" data-topic="social" hidden>
+        <h3>Social interaction over time</h3>
+        <p>Who is reacting to whom, and when? People match their speed, avoid a collision, keep out of a group, or ignore somebody who is far away. Only a few others matter at any moment, and those few keep changing.</p>
+      </div>
+      <div class="say" data-topic="model" hidden>
+        <h3>Foundation models for wearables</h3>
+        <p>A watch records heart rate, movement, skin response, short answers and nearby Bluetooth devices, mostly without labels. A Transformer can read all of them as one sequence of tokens. I am interested in what it can then tell us about health, behaviour and the social network around a person.</p>
+      </div>
+      <div class="say" data-topic="day" hidden>
+        <h3>Sensing everyday social life</h3>
+        <p>A watch knows how much a person moves and who is near. It does not know how that feels. I combine wearables and Bluetooth contacts with short questions on the watch to study connection, stress and belonging.</p>
+      </div>
+      <button class="pause" type="button">Pause</button>
+    </div>
+    <h3 class="also">Other interests</h3>
+    <ul id="others">
+      <li><video class="logo" poster="img/logo-medical.webp" width="360" height="270" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="img/logo-medical.mp4" type="video/mp4"><source src="img/logo-medical.webm" type="video/webm"></video>Medical image analysis</li>
+      <li><video class="logo" poster="img/logo-vision.webp" width="360" height="270" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="img/logo-vision.mp4" type="video/mp4"><source src="img/logo-vision.webm" type="video/webm"></video>Computer vision</li>
+      <li><video class="logo" poster="img/logo-learning.webp" width="360" height="270" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="img/logo-learning.mp4" type="video/mp4"><source src="img/logo-learning.webm" type="video/webm"></video>Machine learning</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ NEWS ============
+     Add a line at the top of the list. -->
+<section id="news" class="wrap sec">
+  <h2>News</h2>
+  <ul class="news">
+    <li><time>Nov 2026</time><span>New preprint: <a href="https://arxiv.org/abs/2611.13425">Prompt2Echo</a>, one text-prompted model for many heart ultrasound views.</span></li>
+    <li><time>Aug 2026</time><span><a href="https://arxiv.org/abs/2608.17635">MaLViL</a> accepted at the MLMI workshop at MICCAI 2026.</span></li>
+    <li><time>2025</time><span>Started my PhD at the University of Twente.</span></li>
+    <li><time>2025</time><span><a href="https://arxiv.org/abs/2505.18423">CENet</a> accepted at MICCAI 2025.</span></li>
+    <li><time>Feb 2025</time><span><a href="https://openaccess.thecvf.com/content/WACV2025/html/Karimijafarbigloo_Frequency-Domain_Refinement_of_Vision_Transformers_for_Robust_Medical_Image_Segmentation_WACV_2025_paper.html">EW-ViT</a> presented at WACV 2025.</span></li>
+    <li><time>Jul 2024</time><span><a href="https://arxiv.org/abs/2407.21640">MSA²Net</a> accepted at BMVC 2024.</span></li>
+  </ul>
+</section>
+
+<!-- ============ PAPERS ============
+     One article block per paper. Copy a block, change the text and the image. -->
+<section id="papers" class="wrap sec">
+  <h2>Papers</h2>
+  <p class="under">Most of these come from my work on medical images before the PhD. The full list is on <a href="https://scholar.google.com/citations?user=Lxl6D2gAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+  <p class="equal"><strong><span>*</span> Equal contribution</strong></p>
+  <div>
+    <article class="paper">
+      <button class="fig" type="button"><img src="img/p2echo.webp" width="800" height="557" loading="lazy" alt="Heart chambers segmented in four echocardiography views"></button>
+      <div>
+        <p class="venue">Preprint 2026</p>
+        <h3>Prompt2Echo: Text-Prompted Multi-View Echocardiography Segmentation with One Model</h3>
+        <p class="authors">M.&nbsp;Heidari*, A.&nbsp;Kimbowa*, M.&nbsp;Tabatabaei, A.&nbsp;Bozorgpour, <b>S.&nbsp;Ghorbani Kolahi</b>, R.&nbsp;Jiang, W.&nbsp;Chen, D.&nbsp;J.&nbsp;Foran, J.&nbsp;Grewal, D.&nbsp;Merhof, I.&nbsp;Hacihaliloglu</p>
+        <p>Name the view and the structure in text, and one model segments it across standard heart ultrasound views.</p>
+        <p class="go"><a href="https://arxiv.org/abs/2611.13425">Paper</a><a href="https://github.com/moeinheidari7829/P2Echo">Code</a></p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <button class="fig" type="button"><img src="img/malvil.webp" width="645" height="280" loading="lazy" alt="MaLViL architecture"></button>
+      <div>
+        <p class="venue">MICCAI 2026 Workshop, MLMI</p>
+        <h3>MaLViL: Multi-axis Low-rank Vision-LSTM for Medical Image Segmentation</h3>
+        <p class="authors">A.&nbsp;Bozorgpour, <b>S.&nbsp;Ghorbani Kolahi</b>, M.&nbsp;Heidari, I.&nbsp;Hacihaliloglu, D.&nbsp;Merhof</p>
+        <p>Brings Vision-LSTM to fine decoder resolutions, with up to 83× less operator memory.</p>
+        <p class="go"><a href="https://arxiv.org/abs/2608.17635">Paper</a><a href="https://github.com/xmindflow/malvil">Code</a></p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <button class="fig" type="button"><img src="img/cenet.webp" width="1000" height="707" loading="lazy" alt="CENet architecture"></button>
+      <div>
+        <p class="venue">MICCAI 2025</p>
+        <h3>CENet: Context Enhancement Network for Medical Image Segmentation</h3>
+        <p class="authors">A.&nbsp;Bozorgpour, <b>S.&nbsp;Ghorbani Kolahi</b>, R.&nbsp;Azad, I.&nbsp;Hacihaliloglu, D.&nbsp;Merhof</p>
+        <p>Sharper boundaries and better small-organ detail through multi-scale context in the decoder.</p>
+        <p class="go"><a href="https://arxiv.org/abs/2505.18423">Paper</a><a href="https://github.com/xmindflow/cenet">Code</a></p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <button class="fig" type="button"><img src="img/ewvit.webp" width="1000" height="746" loading="lazy" alt="EW-ViT architecture"></button>
+      <div>
+        <p class="venue">WACV 2025</p>
+        <h3>Frequency-Domain Refinement of Vision Transformers for Robust Medical Image Segmentation under Degradation</h3>
+        <p class="authors">S.&nbsp;Karimijafarbigloo, <b>S.&nbsp;Ghorbani Kolahi</b>, R.&nbsp;Azad, U.&nbsp;Bagci, D.&nbsp;Merhof</p>
+        <p>Wavelets inside self-attention keep the segmentation steady when the image is noisy or degraded.</p>
+        <p class="go"><a href="https://openaccess.thecvf.com/content/WACV2025/html/Karimijafarbigloo_Frequency-Domain_Refinement_of_Vision_Transformers_for_Robust_Medical_Image_Segmentation_WACV_2025_paper.html">Paper</a></p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <button class="fig" type="button"><img src="img/msa2net.webp" width="1000" height="605" loading="lazy" alt="MSA2Net architecture"></button>
+      <div>
+        <p class="venue">BMVC 2024, oral</p>
+        <h3>MSA²Net: Multi-scale Adaptive Attention-guided Network for Medical Image Segmentation</h3>
+        <p class="authors"><b>S.&nbsp;Ghorbani Kolahi</b>, S.&nbsp;K.&nbsp;Chaharsooghi, T.&nbsp;Khatibi, A.&nbsp;Bozorgpour, R.&nbsp;Azad, M.&nbsp;Heidari, I.&nbsp;Hacihaliloglu, D.&nbsp;Merhof</p>
+        <p>Skip connections that adjust their receptive field to the size of what they are looking at.</p>
+        <p class="go"><a href="https://arxiv.org/abs/2407.21640">Paper</a><a href="https://github.com/xmindflow/MSA-2Net">Code</a></p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <button class="fig" type="button"><img src="img/ssm-survey.webp" width="1000" height="827" loading="lazy" alt="Radar chart comparing CNN, Transformer and Mamba"></button>
+      <div>
+        <p class="venue">Preprint 2024</p>
+        <h3>Computation-Efficient Era: A Comprehensive Survey of State Space Models in Medical Image Analysis</h3>
+        <p class="authors">M.&nbsp;Heidari*, <b>S.&nbsp;Ghorbani Kolahi*</b>, S.&nbsp;Karimijafarbigloo, B.&nbsp;Azad, A.&nbsp;Bozorgpour, S.&nbsp;Hatami, R.&nbsp;Azad, A.&nbsp;Diba, U.&nbsp;Bagci, D.&nbsp;Merhof, I.&nbsp;Hacihaliloglu</p>
+        <p>Where Mamba models are used in medical imaging, and what is still open.</p>
+        <p class="go"><a href="https://arxiv.org/abs/2406.03430">Paper</a><a href="https://github.com/xmindflow/Awesome_Mamba">Paper list</a></p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <button class="fig" type="button"><img src="img/vit-survey.webp" width="1000" height="608" loading="lazy" alt="Timeline of efficient attention designs"></button>
+      <div>
+        <p class="venue">Preprint 2024</p>
+        <h3>Enhancing Efficiency in Vision Transformer Networks: Design Techniques and Insights</h3>
+        <p class="authors">M.&nbsp;Heidari*, R.&nbsp;Azad*, <b>S.&nbsp;Ghorbani Kolahi*</b>, R.&nbsp;Arimond, L.&nbsp;Niggemeier, A.&nbsp;Sulaiman, A.&nbsp;Bozorgpour, E.&nbsp;K.&nbsp;Aghdam, A.&nbsp;Kazerouni, I.&nbsp;Hacihaliloglu, D.&nbsp;Merhof</p>
+        <p>A map of redesigned attention mechanisms in vision transformers.</p>
+        <p class="go"><a href="https://arxiv.org/abs/2403.19882">Paper</a></p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ TOOLS ============
+     Add or remove a tool by editing one <li>. -->
+<section id="tools" class="wrap sec">
+  <h2>Tools</h2>
+  <div class="tools">
+    <div>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9 9l4 5 7-10"/><circle cx="9" cy="9" r="1.500"/><circle cx="13" cy="14" r="1.500"/></svg>Learning</h3>
+      <ul>
+        <li>PyTorch</li>
+        <li>timm</li>
+        <li>Hugging Face</li>
+        <li>Vision transformers</li>
+        <li>Sequence models</li>
+      </ul>
+    </div>
+    <div>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>Agents and LLMs</h3>
+      <ul>
+        <li>Foundation models</li>
+        <li>Vision-language models</li>
+        <li>Fine-tuning with PEFT</li>
+      </ul>
+    </div>
+    <div>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg>Software</h3>
+      <ul>
+        <li>Python</li>
+        <li>C++</li>
+        <li>FastAPI</li>
+        <li>React</li>
+        <li>Linux</li>
+        <li>Git</li>
+      </ul>
+    </div>
+    <div>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.500"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>Compute at scale</h3>
+      <ul>
+        <li>CUDA</li>
+        <li>Multi-GPU training</li>
+        <li>Slurm</li>
+        <li><a href="https://hpc.wiki.utwente.nl/eemcs-hpc">EEMCS-HPC</a> (Twente)</li>
+        <li><a href="https://www.universiteitleiden.nl/en/research/research-facilities/alice-leiden-computer-cluster">ALICE</a> (Leiden)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PATH ============ -->
+<section id="path" class="wrap sec">
+  <h2>Path</h2>
+  <div class="cols">
+    <div>
+      <h3 class="sub">Education</h3>
+      <ol class="path">
+        <li><time>2025 – now</time><h4>PhD candidate, University of Twente</h4><p>Human Media Interaction group.</p></li>
+        <li><time>2025 – now</time><h4>Adjunct PhD student, Leiden University</h4><p>Leiden Institute of Advanced Computer Science (LIACS).</p></li>
+        <li><time>Before the PhD</time><h4>MSc Health Systems Engineering, Tarbiat Modares University</h4><p>Deep learning for medical image analysis.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h3 class="sub">Research and teaching</h3>
+      <ol class="path">
+        <li><time>From 2024, before the PhD</time><h4>Remote research assistant, University of Regensburg</h4><p>Generative models for CT and MRI reconstruction and segmentation.</p></li>
+        <li><time>From 2023, before the PhD</time><h4>Remote research assistant, RWTH Aachen University</h4><p>Efficient vision transformers and state space models for segmentation.</p></li>
+        <li><time>2023</time><h4>Teaching assistant, Tarbiat Modares University</h4><p><a href="https://github.com/sinagho/DL1402-TMU">PyTorch workshop</a> for the course on deep learning in healthcare, from linear algebra to transformers and GANs.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="wrap sec contact">
+  <div>
+    <h2>Get in touch</h2>
+    <p class="tagline">I am always happy to talk about research.</p>
+    <div class="prose">
+      <p>Do you work on trajectory forecasting, wearable sensing or social behaviour? Write to me about a joint paper, a dataset, or a question on one of my papers. A short email with who you are and what you have in mind is enough.</p>
+      <p><a class="mail" href="mailto:sina.ghorbanikolahi@utwente.nl">sina.ghorbanikolahi@utwente.nl</a><br><a class="mail" href="mailto:sinaghorbani388@gmail.com">sinaghorbani388@gmail.com</a> (personal)<br>Human Media Interaction, University of Twente<br>Netherlands</p>
+    </div>
+  </div>
+  <img class="photo" src="img/sina2.jpg" width="640" height="640" loading="lazy" alt="Sina in sunglasses on an old town street">
+</section>
+</main>
+
+<footer class="wrap foot">
+  <span>© <span id="year">2026</span> Sina Ghorbani Kolahi</span>
+  <span>3D models by <a href="https://poly.pizza/u/Quaternius">Quaternius</a> (CC0, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) and <a href="https://kenney.nl/">Kenney</a> (CC0), recoloured</span>
+  <a href="https://orcid.org/0009-0002-4519-2635">ORCID</a>
+</footer>
+
+<dialog id="zoom" aria-label="Figure"><img alt=""><button type="button">Close</button></dialog>
+<script src="js/main.js" defer></script>
+<script src="js/bodies.js" defer></script>
+<script src="js/field.js" defer></script>
+<script src="js/logos.js" defer></script>
+<script src="js/topics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Draws the small 3D logos of the research interests. The page itself only shows the finished films (img/logo-*.mp4).
+     Open tools/logos.html?agents to look at one; draw(name, seconds) sets the time. -->
+<html lang="en"><meta charset="utf-8"><title>Logo studio</title>
+<script type="importmap">{"imports":{"three":"../js/lib/three.module.min.js"}}</script>
+<style>body{margin:0}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import * as T from "three";
+import { RoomEnvironment } from "../js/lib/environments/RoomEnvironment.js";
+import * as K from "../js/kit.js";
+const { path, finish, at, wayAhead, ahead, load, Person, mat, add, robot, put, house, Ink, mix, ease } = K, TAU = Math.PI * 2;
+const gl = new T.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true }); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05;
+const env = new T.PMREMGenerator(gl).fromScene(new RoomEnvironment(), .04).texture, ink = new Ink();
+
+/* an empty studio: one colour, soft shadow on the floor */
+function studio(color, { size = 7, floor = true, sun = [-4, 9, 5] } = {}) {
+  const s = new T.Scene(); s.background = new T.Color(color); s.environment = env; s.environmentIntensity = .55; s.add(new T.HemisphereLight("#ffffff", color, 1.1));
+  const l = new T.DirectionalLight("#fff4e4", 2.5); l.position.set(...sun); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.radius = 5; l.shadow.bias = -.0006; l.shadow.normalBias = .02; Object.assign(l.shadow.camera, { left: -size, right: size, top: size, bottom: -size, far: 40 }); s.add(l);
+  if (floor) { const f = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({ opacity: .2 })); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; s.add(f); } s.add(ink.o); return s;
+}
+const rounded = (w, h, r, n = 14) => new T.Shape([[1, -1, -1], [1, 1, 0], [-1, 1, 1], [-1, -1, 2]].flatMap(([x, y, q]) => Array.from({ length: n + 1 }, (_, i) => { const a = (q + i / n) * Math.PI / 2; return new T.Vector2(x * (w / 2 - r) + r * Math.cos(a), y * (h / 2 - r) + r * Math.sin(a)); })));
+const slab = (w, h, d, r, b = .04) => { const g = new T.ExtrudeGeometry(rounded(w - 2 * b, h - 2 * b, r), { depth: d - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 5, curveSegments: 18 }); g.translate(0, 0, -(d - 2 * b) / 2); return g; };
+
+/* a watch about 2 units tall that stands on its closed strap; paint(pen, t) draws the 200 x 240 screen */
+function watch(strap, paint) {
+  const o = new T.Group(), dark = mat("#1b242b", .35, { metalness: .5 }), W = .82; const band = new T.Shape(); band.absellipse(0, 0, .86, 1, 0, TAU); const hole = new T.Path(); hole.absellipse(0, 0, .77, .91, 0, TAU); band.holes.push(hole);
+  const g = new T.ExtrudeGeometry(band, { depth: W, bevelEnabled: true, bevelSize: .025, bevelThickness: .025, bevelSegments: 3, curveSegments: 60 }); g.translate(0, 0, -W / 2); g.rotateY(-Math.PI / 2); add(o, g, mat(strap, .6), 0, 1.03, 0);
+  const head = new T.Group(); head.position.set(0, 1.12, .9); o.add(head); add(head, slab(1.22, 1.44, .3, .3, .07), dark); const c = document.createElement("canvas"); c.width = 400; c.height = 480; const pen = c.getContext("2d"), tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8;
+  const face = new T.ShapeGeometry(rounded(1.06, 1.28, .24), 18), uv = face.attributes.uv, p = face.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / 1.06 + .5, p.getY(i) / 1.28 + .5); const m = new T.Mesh(face, new T.MeshBasicMaterial({ map: tex, toneMapped: false })); m.position.z = .156; head.add(m);
+  const crown = add(head, new T.CylinderGeometry(.1, .1, .1, 24), mat("#c9d2d6", .3, { metalness: .8 }), .65, .2, 0); crown.rotation.z = Math.PI / 2;
+  o.tick = t => { pen.setTransform(2, 0, 0, 2, 0, 0); pen.fillStyle = "#0a141a"; pen.fillRect(0, 0, 200, 240); paint(pen, t); tex.needsUpdate = true; }; return o;
+}
+const heart = (c, x, y, s) => { c.beginPath(); c.moveTo(x, y + s * .9); c.bezierCurveTo(x - s * 1.5, y - s * .1, x - s * .9, y - s, x, y - s * .35); c.bezierCurveTo(x + s * .9, y - s, x + s * 1.5, y - s * .1, x, y + s * .9); c.fill(); };
+const walkway = (p, t, far, color, w) => { const q = wayAhead(p, t, far, .03); ink.band(q, w, w, color, .95, .95); const a = q.at(-1), b = q.at(-4) || q[0], L = Math.hypot(a[0] - b[0], a[2] - b[2]) || 1, x = (a[0] - b[0]) / L, z = (a[2] - b[2]) / L; ink.band([[a[0], .032, a[2]], [a[0] + x * w * 2.6, .032, a[2] + z * w * 2.6]], w * 3.2, .001, color, .95, .95); };
+const dotted = (p, t, sec, color, r = .07) => { for (let d = .35; d < sec; d += .28) { const q = ahead(p, t, d); if (q) ink.disc(q.x, .03, q.z, r, color, 1 - d / sec * .75); } };
+const ring = (q, color, r = .42) => { ink.disc(q.x, .025, q.z, r, color, .28); ink.disc(q.x, .03, q.z, r + .05, color, .95, r - .02); };
+const bond = (a, b, w, color, t) => { if (w < .03) return; ink.band([[a.x, .035, a.z], [b.x, .035, b.z]], .04 + .2 * w, .04 + .2 * w, color, .35 + .6 * w, .35 + .6 * w); for (const o of [0, .5]) { const u = (t * 5 / 7 + o) % 1; ink.disc(mix(b.x, a.x, u), .045, mix(b.z, a.z, u), .05 + .07 * w, "#ffffff", 1); } };
+
+const LOGOS = {
+  /* one person finds a way past two others and a robot */
+  async agents() {
+    await load("hoodie", "suit", "casual"); const len = 7, s = studio("#ffcdb0"), ps = [path([[0, -5.6, 1.1], [2.2, -1.9, 1.15], [3.6, .3, -.1], [5, 2.6, -.1], [7, 6, .9]], len, 0), path([[0, 5.8, -1.1], [7, -5.8, -1.5]], len, 2), path([[0, 5.6, 1.45], [7, -5.6, 1.75]], len, 1.2)]; ps.forEach(p => finish(p, () => [0, 0]));
+    const me = new Person(0, { kind: "hoodie", top: "#ff6a35", legs: "#22303c", skin: 1 }), a = new Person(1, { kind: "suit", top: "#2f7fb0" }), bot = robot("#ffffff"); s.add(me.o, a.o, bot);
+    return { s, len, view: [[-1.5, 6.6, 11.5], [0, .62, .35], 18], tick(t) { const q = ps.map(p => at(p, t)); me.place(q[0], t); a.place(q[1], t); put(bot, q[2]); ring(q[0], "#f0501c"); ring(q[1], "#2f7fb0"); ring(q[2], "#33424d", .55); walkway(ps[0], t, 3, "#f0501c", .17); dotted(ps[1], t, 1.9, "#2f7fb0"); dotted(ps[2], t, 1.9, "#33424d"); } };
+  },
+  /* the same people over time: who matters to the one in orange keeps changing */
+  async social() {
+    await load("hoodie", "suit", "casual"); const len = 7, s = studio("#d5cdf5"), ps = [path([[0, -5.8, .75], [7, 5.8, .55]], len, 0), path([[0, -5.6, 1.9], [7, 6, 1.75]], len, 0), path([[0, 5.8, -.35], [7, -5.8, -.6]], len, 0)]; ps.forEach(p => finish(p, () => [0, 0]));
+    const me = new Person(0, { kind: "hoodie", top: "#ff6a35", legs: "#22303c", skin: 1 }), o = [new Person(1, { kind: "casual", top: "#2f9e74" }), new Person(3, { kind: "suit", top: "#2f7fb0" }), new Person(4, { kind: "casual", top: "#9a94ad", legs: "#6f6a80" })]; s.add(me.o, ...o.map(p => p.o)); const far = { x: 2.2, z: -2.05, hx: -.6, hz: .8, v: 0, ph: 0 };
+    return { s, len, view: [[-5.6, 7, 9.8], [.1, .5, -.1], 20], tick(t) { const q = [...ps.map(p => at(p, t)), far]; me.place(q[0], t); o.forEach((p, i) => p.place(q[i + 1], t)); const C = ["#f0501c", "#2f9e74", "#2f7fb0", "#9a94ad"]; q.forEach((p, i) => ring(p, C[i])); ps.forEach((p, i) => dotted(p, t, 1.8, C[i])); bond(q[0], q[1], .55, C[1], t); bond(q[0], q[2], 1 - ease(Math.hypot(q[0].x - q[2].x, q[0].z - q[2].z), 1.3, 4.2), "#f0501c", t); } };
+  },
+  /* signals leave the watch and go through the layers of one model */
+  async model() {
+    const len = 4, s = studio("#bfe3ea", { size: 5 }), w = watch("#ff7a4d", (c, t) => { const b = 1 + .12 * Math.max(0, Math.sin(t * TAU)); c.fillStyle = "#ff5a5a"; heart(c, 100, 82, 34 * b); c.strokeStyle = "#7df0b2"; c.lineWidth = 9; c.lineCap = c.lineJoin = "round"; c.beginPath(); for (let x = 20; x <= 180; x += 2) { const u = ((x / 80 - t) % 1 + 1) % 1, y = u < .35 || u > .75 ? 0 : 36 * Math.sin((u - .35) / .4 * TAU) * Math.sin((u - .35) / .4 * Math.PI); c.lineTo(x, 178 - y); } c.stroke(); });
+    w.position.set(-2.35, 0, 0); w.rotation.y = .42; s.add(w); const C = ["#ff7a4d", "#ffc233", "#2fa58a"], layers = [0, 1, 2, 3].map(i => { const g = slab(1.9, 1.9, .3, .3, .06); g.rotateX(-Math.PI / 2); const o = add(s, g, mat(["#2f7fb0", "#ff7a4d", "#ffc233", "#ffffff"][i], .45), 2.3, .32 + i * .56, 0); o.rotation.y = .6; return o; });
+    const beads = C.flatMap((c, r) => Array.from({ length: 9 }, (_, i) => { const o = add(s, new T.SphereGeometry(.105, 24, 16), mat(c, .4), 0, 0, 0, false); o.userData = [r, i / 9]; return o; }));
+    return { s, len, view: [[.4, 3.4, 10.5], [0, 1.12, 0], 21], tick(t) { w.tick(t); for (const o of beads) { const [r, k] = o.userData, u = (k + t / len * 2) % 1, e = Math.min(1, u * 9, (1 - u) * 9), open = Math.sin(u * Math.PI); o.position.set(mix(-1.5, 1.7, u), 1.15 + (1 - r) * .48 * mix(.9, 1, open) + Math.sin(u * 15 + r) * .1 * open, .35 * (1 - u)); o.scale.setScalar(Math.max(.001, e)); } layers.forEach((o, i) => { const g = Math.max(0, Math.sin((t / len * 2 - i / 4) * TAU)) ** 3; o.material.emissive.set(o.material.color); o.material.emissiveIntensity = g * .45; o.position.y = .32 + i * .56 + g * .06; }); } };
+  },
+  /* a question on the watch, and the company around it */
+  async day() {
+    await load("hoodie", "suit", "casual", "house3"); const len = 6, s = studio("#ffe3a1", { size: 6 }), w = watch("#2f7fb0", (c, t) => { const m = .5 + .5 * Math.cos(t / len * TAU); c.fillStyle = "#ffcf4a"; c.beginPath(); c.arc(100, 96, 58, 0, TAU); c.fill(); c.fillStyle = "#1c2831"; for (const x of [80, 120]) { c.beginPath(); c.arc(x, 82, 7.5, 0, TAU); c.fill(); } c.strokeStyle = "#1c2831"; c.lineWidth = 8; c.lineCap = "round"; c.beginPath(); c.moveTo(72, 112); c.quadraticCurveTo(100, mix(108, 142, m), 128, 112); c.stroke(); c.lineWidth = 15; c.strokeStyle = "#33424d"; c.beginPath(); c.moveTo(38, 200); c.lineTo(162, 200); c.stroke(); c.strokeStyle = "#ffcf4a"; c.beginPath(); c.moveTo(38, 200); c.lineTo(mix(84, 146, m), 200); c.stroke(); });
+    w.scale.setScalar(1.12); w.position.set(-2.1, 0, .5); w.rotation.y = .4; s.add(w); const spots = [[1.1, .7], [2.9, .8], [2.05, -.6]].map(([x, z]) => { const L = Math.hypot(2 - x, .3 - z); return { x, z, hx: (2 - x) / L, hz: (.3 - z) / L, v: 0, ph: 0 }; }), who = [new Person(0, { kind: "hoodie", top: "#ff6a35", legs: "#22303c", skin: 1 }), new Person(1, { kind: "casual", top: "#2f9e74" }), new Person(3, { kind: "casual", top: "#6a57c4" })]; who.forEach(p => s.add(p.o));
+    return { s, len, view: [[.2, 4.4, 10.5], [0, 1.02, 0], 22], tick(t) { w.tick(t); who.forEach((p, i) => p.place(spots[i], t, 1)); spots.forEach((q, i) => ring(q, ["#f0501c", "#2f9e74", "#6a57c4"][i])); bond(spots[0], spots[1], .55 + .4 * Math.sin(t / len * TAU), "#f0501c", t * 14 / 15); bond(spots[0], spots[2], .55 - .4 * Math.sin(t / len * TAU), "#f0501c", t * 14 / 15); } };
+  },
+  async medical() {
+    const len = 6, s = studio("#c9e8e4", { size: 3 }), g = new T.IcosahedronGeometry(1, 48), p = g.attributes.position, col = new Float32Array(p.count * 3), A = new T.Color("#f3a9a0"), B = new T.Color("#c9655f"), C = new T.Color("#2f7fb0"), v = new T.Vector3(), q = new T.Color(), spot = new T.Vector3(-.3, .42, .82).normalize();
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); const { x, y, z } = v, a = Math.abs(x), f = Math.sin(7 * z + 2.6 * Math.sin(5 * y + 2 * a)) + Math.sin(8 * y + 2.8 * Math.sin(4.5 * z + 1.3 + 3 * a)), fold = 1 - Math.exp(-((f / .42) ** 2)), split = 1 - Math.exp(-((x / .085) ** 2)); let r = 1 - .075 * (1 - fold) - .2 * (1 - split) * (y > -.45 ? 1 : .3); const flat = y < -.35 ? .82 : 1; p.setXYZ(i, x * r * .86, y * r * .82 * flat, z * r * 1.08); q.copy(B).lerp(A, Math.min(fold, split)); if (v.angleTo(spot) < .42 + .05 * Math.sin(9 * y + 6 * z)) q.lerp(C, .85); q.toArray(col, i * 3); }
+    g.setAttribute("color", new T.BufferAttribute(col, 3)); const flat = g; flat.computeVertexNormals(); const o = new T.Group(); const brain = add(o, flat, mat("#ffffff", .5, { vertexColors: true })); s.add(o); o.position.y = 1.12; const halo = add(s, new T.TorusGeometry(1.42, .06, 16, 90), mat("#ffffff", .3), 0, 1.1, 0, false); halo.rotation.x = Math.PI / 2;
+    return { s, len, view: [[0, 3.7, 7], [0, 1.0, 0], 24], tick(t) { o.rotation.y = .75 + .5 * Math.sin(t / len * TAU); halo.position.y = 1.12 + .72 * Math.sin(t / len * TAU); } };
+  },
+  /* detection: a flat box closes around the dog, then one around the person */
+  async vision() {
+    await load("dog", "hoodie"); const len = 6, s = studio("#d3e8c4", { size: 4 }), dog = new Person(2, { kind: "dog", size: .42 }), man = new Person(0, { kind: "hoodie", top: "#ff6a35", legs: "#22303c", skin: 1 }); s.add(dog.o, man.o);
+    const D = { x: -.72, z: .3, hx: .8, hz: .6, v: 0, ph: 0 }, M = { x: .98, z: 0, hx: -.5, hz: .87, v: 0, ph: 0 }, v = new T.Vector3(), B = [[-.66, .6, .3, .86, .6, .45, "#f0501c"], [.98, .93, 0, .46, .93, .25, "#2f7fb0"]];
+    return { s, len, view: [[-.5, 2.5, 8.2], [.08, .92, 0], 20], tick(t) {
+      dog.place(D, t * 1.5); man.place(M, t, 1);
+      B.forEach(([x, y, z, a, b, c, color], i) => { const u = t - .3 - i * 1.1, on = ease(u, 0, .3) * (1 - ease(t, 5.3, 5.9)), k = .07 + .45 * (1 - ease(u, 0, .55)); if (on < .02) return; let X0 = 9, X1 = -9, Y0 = 9, Y1 = -9; for (let n = 0; n < 8; n++) { v.set(x + (n & 1 ? a : -a), y + (n & 2 ? b : -b), z + (n & 4 ? c : -c)).project(cam); X0 = Math.min(X0, v.x); X1 = Math.max(X1, v.x); Y0 = Math.min(Y0, v.y); Y1 = Math.max(Y1, v.y); }
+        const p = (X, Y) => { v.set(X, Y, .5).unproject(cam).sub(cam.position).normalize(); return v.multiplyScalar(4 + i * .02).add(cam.position).toArray(); }, dx = k * .6, dy = k * .6, L = X0 - dx * .3, R = X1 + dx * .3, T1 = Y1 + dy, B1 = Y0 - dy * .4, w = .042, q = [p(L, B1), p(R, B1), p(R, T1), p(L, T1)]; ink.band([p(L, (B1 + T1) / 2), p(R, (B1 + T1) / 2)], Math.hypot(...q[0].map((g, m) => g - q[3][m])), Math.hypot(...q[0].map((g, m) => g - q[3][m])), color, on * .16, on * .16, true);
+        q.forEach((g, m) => { const h = q[(m + 1) % 4]; ink.line(g, h, w, color, on); ink.ball(...g, w, color, on); }); const g = p(L, T1), h = p(mix(L, R, .5), T1); g[1] += .03; h[1] += .03; ink.line(g, h, .11, color, on); });
+    } };
+  },
+  /* a ball finds the lowest point of a surface */
+  async learning() {
+    const len = 6, s = studio("#cfdcfb", { size: 3.4 }), H = (x, z) => .95 - 1.05 * Math.exp(-((x - .55) ** 2 + (z - .35) ** 2) / .75) - .45 * Math.exp(-((x + .95) ** 2 + (z + .75) ** 2) / .4) + .22 * Math.sin(x * 1.7) * Math.cos(z * 1.6) + .12, g = new T.PlaneGeometry(3.6, 3.6, 90, 90); g.rotateX(-Math.PI / 2); const p = g.attributes.position, col = new Float32Array(p.count * 3), q = new T.Color(), R = ["#2f55c4", "#2fa5c0", "#ffc233", "#ff7a4d"].map(c => new T.Color(c));
+    for (let i = 0; i < p.count; i++) { const h = H(p.getX(i), p.getZ(i)); p.setY(i, h); const u = K.clamp((h + .05) / 1.2) * 2.999, k = Math.floor(u); q.copy(R[k]).lerp(R[k + 1], u - k).toArray(col, i * 3); } g.setAttribute("color", new T.BufferAttribute(col, 3)); g.computeVertexNormals(); const o = new T.Group(); s.add(o); o.position.y = .25; add(o, g, mat("#ffffff", .5, { vertexColors: true, side: T.DoubleSide }));
+    const way = [[-1.35, 1.45]]; for (let i = 0; i < 400; i++) { const [x, z] = way.at(-1), e = .01, a = (H(x + e, z) - H(x - e, z)) / 2 / e, b = (H(x, z + e) - H(x, z - e)) / 2 / e, L = Math.hypot(a, b); if (L < .02) break; const d = Math.min(.03, L * .06); way.push([x - a / L * d, z - b / L * d]); }
+    const ball = add(o, new T.SphereGeometry(.17, 32, 20), mat("#ffffff", .25)), dots = Array.from({ length: 16 }, () => add(o, new T.SphereGeometry(.05, 14, 10), mat("#ffffff", .5), 0, 0, 0, false));
+    return { s, len, view: [[0, 5.6, 7.6], [0, .5, 0], 30], tick(t) { o.rotation.y = -.5 + .12 * Math.sin(t / len * TAU); const u = ease(t, .4, 4), P = k => { const [x, z] = way[Math.round(k * (way.length - 1))]; return [x, H(x, z), z]; }, [x, y, z] = P(u); ball.position.set(x, y + .16, z); ball.scale.setScalar(Math.min(1, t * 3, (len - t) * 3) || .001); dots.forEach((d, i) => { const k = i / 16, [a, b, c] = P(k); d.position.set(a, b + .03, c); d.visible = k < u - .02; d.scale.setScalar(ball.scale.x); }); } };
+  }
+};
+let cam = new T.PerspectiveCamera(30, 2, .5, 80), made = {};
+window.draw = async (name, t, w = 640, h = 298, ratio = 1) => {
+  const L = made[name] ??= await LOGOS[name](), [p, q, fov] = L.view; gl.setPixelRatio(ratio); gl.setSize(w, h); cam.aspect = w / h; cam.fov = fov; cam.position.set(...p); cam.lookAt(...q); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); L.s.add(ink.o); ink.start(cam); L.tick(t % L.len); ink.end(); gl.render(L.s, cam); return L.len;
+};
+window.names = Object.keys(LOGOS); const pick = location.search.slice(1); if (pick) { const t0 = performance.now(), go = async () => { await draw(pick, (performance.now() - t0) / 1000); requestAnimationFrame(go); }; go(); }
+</script></html>

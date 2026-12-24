@@ -63,15 +63,38 @@
         <li><a href="files/cv.pdf">CV</a></li> -->
       </ul>
     </div>
-    <div id="field-space" aria-hidden="true"></div>
+    <div id="field-space">
+      <div id="signals" role="group" aria-label="Choose the signals">
+        <p><b>Wearable data</b><span>example</span></p>
+        <div class="filter">
+          <button type="button" data-signal="hr" aria-pressed="true"><i></i>Heart rate</button>
+          <button type="button" data-signal="acc" aria-pressed="true"><i></i>Movement</button>
+          <button type="button" data-signal="gps" aria-pressed="true"><i></i>GPS</button>
+          <button type="button" data-signal="ema" aria-pressed="true"><i></i>EMA</button>
+          <button type="button" data-signal="eda" aria-pressed="false"><i></i>Skin response</button>
+          <button type="button" data-signal="ble" aria-pressed="false"><i></i>Bluetooth</button>
+        </div>
+        <div class="lane" data-lane="hr"><div>Heart rate<small></small></div></div>
+        <div class="lane" data-lane="acc"><div>Movement<small></small></div></div>
+        <div class="lane" data-lane="gps"><div>GPS<small></small></div></div>
+        <div class="lane" data-lane="ema"><div>EMA<small></small></div></div>
+        <div class="lane" data-lane="eda"><div>Skin response<small></small></div></div>
+        <div class="lane" data-lane="ble"><div>Bluetooth<small></small></div></div>
+        <p class="empty">Choose a signal above.</p>
+      </div>
+    </div>
   </div>
   <div class="now">
-    <p id="shape">People react to each other, and each path has several futures</p>
+    <p id="shape">Drag somebody and see how the others react</p>
     <div id="backs" role="group" aria-label="Choose the background">
       <button type="button" data-back="crowd" aria-pressed="true">Trajectories</button>
       <button type="button" data-back="social" aria-pressed="false">Social interaction</button>
       <button type="button" data-back="signals" aria-pressed="false">Wearable signals</button>
-      <button class="pause" type="button">Pause</button>
+      <span class="steps">
+        <button type="button" data-step="-1" aria-label="Previous scene"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>Previous</button>
+        <button type="button" data-step="1" aria-label="Next scene">Next<svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+        <button class="pause" type="button" aria-label="Pause animations"></button>
+      </span>
     </div>
   </div>
 </section>
@@ -81,7 +104,7 @@
   <h2>About</h2>
   <div class="prose">
     <p>I work on deep learning for multi-agent dynamic systems: people, robots and vehicles that share a space and keep reacting to each other. This includes trajectory forecasting and social understanding.</p>
-    <p>In my PhD I am supervised by <a href="https://people.utwente.nl/d.reidsma">Dennis Reidsma</a> and <a href="https://people.utwente.nl/g.englebienne">Gwenn Englebienne</a> in Twente and <a href="https://www.universiteitleiden.nl/en/staffmembers/mitra-baratchi">Mitra Baratchi</a> in Leiden. It is part of <a href="https://www.nwo.nl/en/projects/nwa157221009">Building 4 Belonging</a>, a Dutch project on loneliness at school. I combine smartwatch data with short questionnaires that students answer during the day, to learn what they do and also how they feel.</p>
+    <p>In my PhD I am supervised by <a href="https://people.utwente.nl/d.reidsma">Dennis Reidsma</a> and <a href="https://people.utwente.nl/g.englebienne">Gwenn Englebienne</a> in Twente and <a href="https://www.universiteitleiden.nl/en/staffmembers/mitra-baratchi">Mitra Baratchi</a> in Leiden. It is part of <a href="https://www.nwo.nl/en/projects/nwa157221009">Building 4 Belonging</a>, a Dutch project on loneliness at school. I combine smartwatch data with ecological momentary assessment (EMA), questions that students answer during the day, to learn what they do and also how they feel.</p>
     <p>I came to this from engineering. I studied Health Systems Engineering at Tarbiat Modares University in Tehran and moved from there into computer vision and pattern recognition. My first papers were on medical image analysis. I wrote them as a remote research assistant with <a href="https://scholar.google.com/citations?user=0c0rMr0AAAAJ&amp;hl=en">Dorit Merhof</a>'s group at RWTH Aachen and the University of Regensburg, together with <a href="https://scholar.google.com/citations?user=Qb5ildMAAAAJ&amp;hl=en">Reza Azad</a>, <a href="https://afshinbigboy.github.io/">Afshin Bozorgpour</a>, <a href="https://moeinheidari7829.github.io/">Moein Heidari</a> and <a href="https://scholar.google.com/citations?user=dA7G64kAAAAJ&amp;hl=en">Ilker Hacihaliloglu</a>.</p>
   </div>
 </section>
@@ -123,7 +146,7 @@
       </div>
       <div class="say" data-topic="day" hidden>
         <h3>Sensing everyday social life</h3>
-        <p>A watch knows how much a person moves and who is near. It does not know how that feels. I combine wearables and Bluetooth contacts with short questions on the watch to study connection, stress and belonging.</p>
+        <p>A watch knows how much a person moves and who is near. It does not know how that feels. I combine wearables and Bluetooth contacts with EMA on the watch to study connection, stress and belonging.</p>
       </div>
       <button class="pause" type="button">Pause</button>
     </div>
@@ -331,6 +354,7 @@
 <script src="js/main.js" defer></script>
 <script src="js/bodies.js" defer></script>
 <script src="js/field.js" defer></script>
+<script src="js/tagline.js" defer></script>
 <script src="js/logos.js" defer></script>
 <script src="js/topics.js" defer></script>
 </body>

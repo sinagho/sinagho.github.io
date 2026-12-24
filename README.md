@@ -7,7 +7,8 @@ My personal page: plain HTML, CSS and JavaScript, with no build step. To preview
 | Text, research interests, news, papers, path | `index.html` (each section has a comment header) |
 | Colours and fonts | the first lines of `css/style.css` |
 | Photos | `img/sina.jpg` (top) and `img/sina2.jpg` (contact), square, 640 px or larger |
-| Moving background of the first screen | `js/field.js` (`HOLD` is how many seconds each scene stays) |
+| Moving background of the first screen | `js/field.js` (`HOLD` is how many seconds each scene stays; the wearable signals are listed in `#signals` in `index.html`) |
+| The line that is typed under your name | `js/tagline.js` (`LINES`, one entry per background scene) |
 | Research topics and their texts | `index.html` (one `.topic` button and one `.say` block per topic) |
 | Moving logos on the topic cards | `img/logo-*` (short films, `.webp` is the still picture); their 3D scenes are in `tools/logos.html`, open it as `tools/logos.html?agents`; the switching between topics is in `js/topics.js` |
 | Other interests | `index.html` (one line each in the list `#others`) |

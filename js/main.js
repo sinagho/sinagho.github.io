@@ -15,7 +15,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 window.motion = { on: !calm.matches };
 function setMotion(on) {
   window.motion.on = on;
-  $$(".pause").forEach(b => { b.textContent = on ? "Pause" : "Play"; b.setAttribute("aria-label", on ? "Pause animations" : "Play animations"); });
+  $$(".pause").forEach(b => { b.innerHTML = `<svg viewBox="0 0 16 16"><path d="${on ? "M4 3h3v10H4zM9 3h3v10H9z" : "M4.500 2.500v11L13.500 8z"}"/></svg>`; b.setAttribute("aria-label", on ? "Pause animations" : "Play animations"); });
   dispatchEvent(new Event("motion"));
 }
 $$(".pause").forEach(b => b.addEventListener("click", () => setMotion(!window.motion.on)));
